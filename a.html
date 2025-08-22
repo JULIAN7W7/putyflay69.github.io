@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+.letter {
+    font-size: 5em;
+    font-family: Arial, sans-serif;
+    color: red;
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+}
+.letter.j { animation-delay: 0s; }
+.letter.u { animation-delay: 0.5s; }
+.letter.l { animation-delay: 1s; }
+.letter.i { animation-delay: 1.5s; }
+.letter.a { animation-delay: 2s; }
+.letter.n { animation-delay: 2.5s; }
+body {
+    margin: 0;
+    padding: 0;
+    background-color: black;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+.background-text {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+    z-index: 1000;
+}
+.login-form {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    display: none;
+    color: white;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.login-form input {
+    padding: 12px;
+    font-size: 16px;
+    margin: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 0, 0, 0.6);
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    outline: none;
+    transition: all 0.3s ease;
+}
+.login-form input:focus {
+    border-color: white;
+    box-shadow: 0 0 10px red;
+}
+.login-form button {
+    padding: 12px 24px;
+    font-size: 16px;
+    background-color: red;
+    border: 1px solid white;
+    cursor: pointer;
+    color: white;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px red;
+}
+.login-form button:hover {
+    background-color: white;
+    color: red;
+    box-shadow: 0 0 20px white;
+}
+.main-content {
+    display: none;
+    text-align: center;
+    color: white;
+    background-image: url('Fondo inicio.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: contrast(1.2) brightness(1.2);
+    min-height: 100vh;
+    padding: 50px 20px 80px 20px;
+    box-sizing: border-box;
+}
+.main-content nav {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    padding: 20px 0;
+}
+.main-content nav a {
+    color: red;
+    font-size: 26px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 14px 32px;
+    border: 2px solid transparent;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    background-color: rgba(255, 0, 0, 0.15);
+    box-shadow: 0 0 12px rgba(255, 0, 0, 0.4);
+    user-select: none;
+}
+.main-content nav a:hover {
+    background-color: red;
+    color: white;
+    box-shadow: 0 0 20px red;
+    border-color: red;
+    transform: scale(1.1);
+}
+.main-content .logo-container {
+    position: fixed;
+    top: 20px;
+    right: 30px;
+    cursor: pointer;
+    user-select: none;
+}
+.main-content .logo-container img {
+    width: 38px;
+    height: auto;
+    filter: drop-shadow(0 0 8px red);
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+.main-content .logo-container img:hover {
+    filter: drop-shadow(0 0 14px red);
+    transform: scale(1.1);
+}
+.error-message {
+    color: red;
+    font-size: 18px;
+    margin-top: 10px;
+}
+</style>
+<script>
+const validUsername = "1";
+const validPassword = "1";
+
+function showMainContent() {
+    document.querySelector(".background-text").style.display = "none";
+    document.getElementById("login").style.display = "block";
+    document.title = "MESGIS TV | Login";
+}
+
+function validateLogin() {
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    if (username === validUsername && password === validPassword) {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("main").style.display = "block";
+        document.title = "MESGIS TV | Index";
+    } else {
+        document.getElementById("error-message").style.display = "block";
+    }
+}
+
+window.onload = function() {
+    document.title = "MESGIS TV |";
+    setTimeout(showMainContent, 5000);
+};
+</script>
+</head>
+<body>
+<div class="background-text">
+    <span class="letter j">J</span>
+    <span class="letter u">U</span>
+    <span class="letter l">L</span>
+    <span class="letter i">I</span>
+    <span class="letter a">A</span>
+    <span class="letter n">N</span>
+</div>
+
+<div id="login" class="login-form">
+    <h2>Iniciar Sesión</h2>
+    <input type="text" id="username" placeholder="Nombre de usuario" /><br />
+    <input type="password" id="password" placeholder="Contraseña" /><br /><br />
+    <button onclick="validateLogin()">Bien</button>
+    <div id="error-message" class="error-message" style="display:none;">
+        <p>El usuario o la contraseña está mal.</p>
+    </div>
+</div>
+
+<div id="main" class="main-content">
+    <nav>
+        <a href="peliculas.html">Peliculas</a>
+        <a href="series.html">Series</a>
+        <a href="canales.html">Canales</a>
+        <a href="mas18.html">+18</a>
+    </nav>
+    <div class="logo-container">
+        <img src="DUO.png" alt="DUO" />
+    </div>
+</div>
+</body>
+</html>
